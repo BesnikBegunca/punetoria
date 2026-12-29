@@ -1,0 +1,77 @@
+# Në çdo ndryshim: kontrollon kodin, i teston ekranet, e ndërton për iPhone dhe i fotografon ekranet.
+name: Kontrolli
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/kontrolli.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: kontrolli-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kodi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+
+  iphone:
+    needs: kodi
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Përgatit projektin iOS
+        working-directory: app
+        run: bash setup_ios.sh
+      - name: Ndërto për iPhone (pa nënshkrim)
+        working-directory: app
+        run: flutter build ios --release --no-codesign
+      - name: Nis simulatorin
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x for k,v in d.items() if 'iOS' in k for x in v if 'Pro Max' in x['name']]
+          c=c or [x for k,v in d.items() if 'iOS' in k for x in v if 'iPhone' in x['name']]
+          print(c[-1]['udid'])")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 || true
+      - name: Hap çdo ekran dhe fotografoje
+        working-directory: app
+        run: |
+          flutter drive --driver=test_driver/integration_test.dart \
+            --target=integration_test/screenshots_test.dart -d "$UDID"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: app/screenshots/*.png
+      - name: Ruaj fotot në degën "screenshots"
+        run: |
+          mkdir "$RUNNER_TEMP/fotot" && cp app/screenshots/*.png "$RUNNER_TEMP/fotot/"
+          cd "$RUNNER_TEMP/fotot"
+          git init -q -b screenshots
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Ekranet nga ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screenshots

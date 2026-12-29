@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "shop": {
+    "name": "Punëtoria",
+    "phone": "",
+    "deliveryFee": 2.0,
+    "deliveryNote": "Dërgesa në gjithë Kosovën",
+    "pickupAddress": ""
+  },
+  "categories": [
+    {
+      "id": "el",
+      "name": "Me rrymë e bateri",
+      "icon": "trapan"
+    },
+    {
+      "id": "dore",
+      "name": "Vegla dore",
+      "icon": "cekic"
+    },
+    {
+      "id": "mat",
+      "name": "Matje",
+      "icon": "meter"
+    },
+    {
+      "id": "mb",
+      "name": "Mbrojtje",
+      "icon": "helmete"
+    }
+  ],
+  "products": [
+    {
+      "id": "trapan",
+      "category": "el",
+      "name": "Trapan me bateri 18 V",
+      "price": 79.9,
+      "image": "trapan",
+      "description": "Për shpime dhe vidhosje në dru, metal dhe mur. Vjen me bateri dhe mbushës.",
+      "specs": [
+        {
+          "name": "Tensioni",
+          "value": "18 V"
+        },
+        {
+          "name": "Mandrina",
+          "value": "13 mm"
+        },
+        {
+          "name": "Në kuti",
+          "value": "Bateri, mbushës"
+        }
+      ]
+    },
+    {
+      "id": "cekic",
+      "category": "dore",
+      "name": "Çekiç 500 g",
+      "price": 8.5,
+      "image": "cekic",
+      "description": "Çekiç për punë të përditshme, me dorezë druri dhe kapje gome.",
+      "specs": [
+        {
+          "name": "Pesha",
+          "value": "500 g"
+        },
+        {
+          "name": "Doreza",
+          "value": "Dru dhe gomë"
+        },
+        {
+          "name": "Koka",
+          "value": "Çelik"
+        }
+      ]
+    },
+    {
+      "id": "celes",
+      "category": "dore",
+      "name": "Çelës i kombinuar 17 mm",
+      "price": 4.9,
+      "image": "celes",
+      "description": "Njëra anë e hapur, tjetra unazë. Për bulona dhe dado 17 mm.",
+      "specs": [
+        {
+          "name": "Madhësia",
+          "value": "17 mm"
+        },
+        {
+          "name": "Materiali",
+          "value": "Çelik"
+        },
+        {
+          "name": "Lloji",
+          "value": "I kombinuar"
+        }
+      ]
+    },
+    {
+      "id": "sharre",
+      "category": "el",
+      "name": "Sharrë rrethore 190 mm",
+      "price": 94,
+      "image": "sharre",
+      "description": "Prerje të drejta në dërrasa dhe pllaka, me mbrojtëse mbi disk.",
+      "specs": [
+        {
+          "name": "Disku",
+          "value": "190 mm"
+        },
+        {
+          "name": "Fuqia",
+          "value": "1400 W"
+        },
+        {
+          "name": "Në kuti",
+          "value": "Një disk për dru"
+        }
+      ]
+    },
+    {
+      "id": "dana",
+      "category": "dore",
+      "name": "Dana universale 180 mm",
+      "price": 7.2,
+      "image": "dana",
+      "description": "Kap, përkul dhe pret tela. Dorezat janë të veshura që të mos rrëshqasin.",
+      "specs": [
+        {
+          "name": "Gjatësia",
+          "value": "180 mm"
+        },
+        {
+          "name": "Materiali",
+          "value": "Çelik"
+        },
+        {
+          "name": "Doreza",
+          "value": "E veshur"
+        }
+      ]
+    },
+    {
+      "id": "meter",
+      "category": "mat",
+      "name": "Metër 5 m",
+      "price": 5.5,
+      "image": "meter",
+      "description": "Shirit metalik me ndalesë dhe kapëse për rrip.",
+      "specs": [
+        {
+          "name": "Gjatësia",
+          "value": "5 m"
+        },
+        {
+          "name": "Gjerësia",
+          "value": "19 mm"
+        },
+        {
+          "name": "Ndalesa",
+          "value": "Po"
+        }
+      ]
+    },
+    {
+      "id": "smerilues",
+      "category": "el",
+      "name": "Smerilues këndor 125 mm",
+      "price": 54.9,
+      "image": "smerilues",
+      "description": "Për prerje dhe smerilim të metalit dhe pllakave, me dorezë anësore.",
+      "specs": [
+        {
+          "name": "Disku",
+          "value": "125 mm"
+        },
+        {
+          "name": "Fuqia",
+          "value": "900 W"
+        },
+        {
+          "name": "Doreza anësore",
+          "value": "Po"
+        }
+      ]
+    },
+    {
+      "id": "kacavide",
+      "category": "dore",
+      "name": "Kaçavidë e sheshtë 6 mm",
+      "price": 3.2,
+      "image": "kacavide",
+      "description": "Kaçavidë me dorezë të trashë që nuk rrëshqet në dorë.",
+      "specs": [
+        {
+          "name": "Maja",
+          "value": "6 mm"
+        },
+        {
+          "name": "Gjatësia",
+          "value": "150 mm"
+        },
+        {
+          "name": "Materiali",
+          "value": "Çelik"
+        }
+      ]
+    },
+    {
+      "id": "nivel",
+      "category": "mat",
+      "name": "Nivelizues 60 cm",
+      "price": 12.9,
+      "image": "nivel",
+      "description": "Tre flluska për matje horizontale, vertikale dhe në kënd.",
+      "specs": [
+        {
+          "name": "Gjatësia",
+          "value": "60 cm"
+        },
+        {
+          "name": "Flluska",
+          "value": "3"
+        },
+        {
+          "name": "Materiali",
+          "value": "Alumin"
+        }
+      ]
+    },
+    {
+      "id": "kend",
+      "category": "mat",
+      "name": "Kënddrejtë 300 mm",
+      "price": 6.8,
+      "image": "kend",
+      "description": "Për shënime të sakta 90° në dru dhe metal.",
+      "specs": [
+        {
+          "name": "Gjatësia",
+          "value": "300 mm"
+        },
+        {
+          "name": "Këndi",
+          "value": "90°"
+        },
+        {
+          "name": "Materiali",
+          "value": "Çelik"
+        }
+      ]
+    },
+    {
+      "id": "helmete",
+      "category": "mb",
+      "name": "Helmetë pune",
+      "price": 9.9,
+      "image": "helmete",
+      "description": "Mbrojtje për kokën në kantier, me rrip që rregullohet.",
+      "specs": [
+        {
+          "name": "Ngjyra",
+          "value": "E verdhë"
+        },
+        {
+          "name": "Rripi",
+          "value": "I rregullueshëm"
+        },
+        {
+          "name": "Përdorimi",
+          "value": "Kantier"
+        }
+      ]
+    },
+    {
+      "id": "doreza",
+      "category": "mb",
+      "name": "Doreza pune",
+      "price": 2.8,
+      "image": "doreza",
+      "description": "Doreza të forta për bartje dhe punë me materiale të ashpra.",
+      "specs": [
+        {
+          "name": "Madhësia",
+          "value": "L"
+        },
+        {
+          "name": "Sasia",
+          "value": "1 palë"
+        },
+        {
+          "name": "Manshetat",
+          "value": "Të gjata"
+        }
+      ]
+    }
+  ]
+}
