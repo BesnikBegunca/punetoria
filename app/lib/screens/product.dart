@@ -52,7 +52,7 @@ class _ProductScreenState extends State<ProductScreen> {
                   Expanded(
                     child: Semantics(
                       header: true,
-                      child: Text(p.name, style: type(25, w: 800, wide: 110, height: 1.12)),
+                      child: Text(keepUnits(p.name), style: type(25, w: 800, wide: 110, height: 1.12)),
                     ),
                   ),
                   const SizedBox(width: 16),

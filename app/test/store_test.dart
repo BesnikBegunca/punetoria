@@ -44,6 +44,11 @@ void main() {
     expect(euro(5), '0,05 €');
   });
 
+  test('numri dhe njësia nuk ndahen', () {
+    expect(keepUnits('Trapan me bateri 18 V'), 'Trapan me bateri 18\u00A0V');
+    expect(keepUnits('Sharrë rrethore 190 mm'), 'Sharrë rrethore 190\u00A0mm');
+  });
+
   test('kërkimi pa ë dhe ç', () {
     final c = Store.parseCatalog(text)!;
     expect(c.search('CEKIC', null).single.id, 'cekic');

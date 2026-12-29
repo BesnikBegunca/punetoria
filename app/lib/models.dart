@@ -6,6 +6,9 @@ int _cents(Object? v) => ((v as num) * 100).round();
 /// Kërkimi nuk varet nga ë/ç dhe shkronjat e mëdha.
 String plain(String s) => s.toLowerCase().replaceAll('ë', 'e').replaceAll('ç', 'c').trim();
 
+/// "18 V" dhe "190 mm" mbeten në të njëjtin rresht.
+String keepUnits(String s) => s.replaceAllMapped(RegExp(r'(\d) (?=\S{1,3}(\s|$))'), (m) => '${m[1]}\u00A0');
+
 class Category {
   const Category(this.id, this.name, this.icon);
   final String id, name, icon;
