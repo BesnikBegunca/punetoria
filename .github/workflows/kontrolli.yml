@@ -30,8 +30,8 @@ jobs:
 
   iphone:
     needs: kodi
-    runs-on: macos-15-intel
-    timeout-minutes: 60
+    runs-on: macos-latest
+    timeout-minutes: 35
     permissions:
       contents: write
     steps:
@@ -47,6 +47,7 @@ jobs:
         working-directory: app
         run: flutter build ios --release --no-codesign
       - name: Nis simulatorin
+        timeout-minutes: 8
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys
@@ -59,6 +60,7 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 || true
       - name: Hap çdo ekran dhe fotografoje
+        timeout-minutes: 15
         working-directory: app
         run: |
           flutter drive --driver=test_driver/integration_test.dart \
