@@ -170,9 +170,9 @@ class _BannerCard extends StatelessWidget {
           ),
           Positioned(right: 14, top: 0, bottom: 0, child: Center(child: ToolImage(b.image, size: 122))),
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 16, 156, 16),
+            padding: const EdgeInsets.fromLTRB(18, 16, 176, 16),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(b.title, maxLines: 2, style: type(20, w: 800, wide: 106, height: 1.12, color: fg)),
+              Text(b.title, maxLines: 3, style: type(20, w: 800, wide: 102, height: 1.12, color: fg)),
               const SizedBox(height: 6),
               Expanded(
                 child: Text(b.text,
