@@ -56,6 +56,12 @@ jobs:
           mkdir -p "$HOME/private_keys"
           printf '%s\n' "$P8" | tr -d '\r' > "$HOME/private_keys/AuthKey_${KID}.p8"
 
+      - name: Kontrollo aplikacionin në App Store Connect
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q 'pyjwt[crypto]'
+          "$RUNNER_TEMP/venv/bin/python" ci/kontrollo_apple.py
+
       - name: Përgatit projektin iOS
         working-directory: app
         run: bash setup_ios.sh
