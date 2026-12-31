@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:punetoria/main.dart';
-import 'package:punetoria/store.dart';
+import 'package:megatools/main.dart';
+import 'package:megatools/store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Hap çdo ekran në simulatorin e iPhone-it dhe e fotografon.
@@ -12,7 +12,7 @@ void main() {
   testWidgets('screenshots', (t) async {
     await (await SharedPreferences.getInstance()).clear();
     final s = await Store.open();
-    await t.pumpWidget(PunetoriaApp(s));
+    await t.pumpWidget(MegaToolsApp(s));
 
     Future<void> settle() async {
       for (var i = 0; i < 12; i++) {

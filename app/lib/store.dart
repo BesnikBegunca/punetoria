@@ -9,7 +9,11 @@ import 'models.dart';
 
 /// Ndryshimet në këtë skedar të repos (çmime, vegla, numri i dyqanit) dalin në
 /// aplikacion pa version të ri.
-const catalogUrl = 'https://raw.githubusercontent.com/BesnikBegunca/punetoria/main/app/assets/katalogu.json';
+/// Adresa e dytë është emri i vjetër i repos.
+const catalogUrls = [
+  'https://raw.githubusercontent.com/BesnikBegunca/megatools/main/app/assets/katalogu.json',
+  'https://raw.githubusercontent.com/BesnikBegunca/punetoria/main/app/assets/katalogu.json',
+];
 
 class Store extends ChangeNotifier {
   Store(this._prefs, this.catalog) {
@@ -45,19 +49,28 @@ class Store extends ChangeNotifier {
   }
 
   Future<void> refreshCatalog() async {
-    final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
-    try {
-      final res = await (await client.getUrl(Uri.parse(catalogUrl))).close().timeout(const Duration(seconds: 12));
-      if (res.statusCode != 200) return;
-      final text = await res.transform(utf8.decoder).join().timeout(const Duration(seconds: 12));
-      final fresh = parseCatalog(text);
-      if (fresh == null) return;
+    for (final url in catalogUrls) {
+      final text = await _download(url);
+      final fresh = text == null ? null : parseCatalog(text);
+      if (fresh == null) continue;
       catalog = fresh;
       _cart.removeWhere((id, _) => fresh.byId(id) == null);
-      await _prefs.setString('catalog', text);
+      await _prefs.setString('catalog', text!);
       notifyListeners();
+      return;
+    }
+  }
+
+  static Future<String?> _download(String url) async {
+    const limit = Duration(seconds: 12);
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
+    try {
+      final res = await (await client.getUrl(Uri.parse(url))).close().timeout(limit);
+      if (res.statusCode != 200) return null;
+      return await res.transform(utf8.decoder).join().timeout(limit);
     } catch (e) {
       debugPrint('Katalogu nuk u rifreskua: $e'); // pa internet mbetet ai i ruajturi
+      return null;
     } finally {
       client.close(force: true);
     }

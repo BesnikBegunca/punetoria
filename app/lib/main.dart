@@ -14,17 +14,17 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   final store = await Store.open();
-  runApp(PunetoriaApp(store));
+  runApp(MegaToolsApp(store));
   unawaited(store.refreshCatalog());
 }
 
-class PunetoriaApp extends StatelessWidget {
-  const PunetoriaApp(this.store, {super.key});
+class MegaToolsApp extends StatelessWidget {
+  const MegaToolsApp(this.store, {super.key});
   final Store store;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'MegaTools Kosova',
+        title: 'MegaTools',
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
         // Shkronjat e mëdha të iPhone-it respektohen, deri aty ku ekranet nuk prishen.

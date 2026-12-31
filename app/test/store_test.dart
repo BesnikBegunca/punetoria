@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:punetoria/models.dart';
-import 'package:punetoria/send.dart';
-import 'package:punetoria/store.dart';
+import 'package:megatools/models.dart';
+import 'package:megatools/send.dart';
+import 'package:megatools/store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -74,7 +74,7 @@ void main() {
     s.add('dana');
     const shop = Shop(phone: '+383 44 000 000', feeCents: 200, deliveryNote: '', pickupAddress: '');
     final o = s.draft(name: 'Arta Test', phone: '044000000', address: 'Ferizaj', pickup: true);
-    expect(o.message, startsWith('Porosi nga MegaTools Kosova'));
+    expect(o.message, startsWith('Porosi nga MegaTools'));
     expect(o.message, contains('E marr vetë në dyqan'));
     expect(o.message, isNot(contains('Dërgesa')));
     final wa = orderUri(Channel.whatsapp, shop, o);

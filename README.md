@@ -1,12 +1,12 @@
-# MegaTools Kosova
+# MegaTools
 
 Aplikacion iOS (Flutter) për shitjen e veglave të punës. Veglat varen në një mur punëtorie: kur e prek njërën, ajo shkon në shportë dhe në mur i mbetet hija.
 
 <p>
-<img src="https://raw.githubusercontent.com/BesnikBegunca/punetoria/screenshots/1_kreu.png" width="200" alt="Kreu">
-<img src="https://raw.githubusercontent.com/BesnikBegunca/punetoria/screenshots/2_veglat.png" width="200" alt="Veglat">
-<img src="https://raw.githubusercontent.com/BesnikBegunca/punetoria/screenshots/3_produkti.png" width="200" alt="Produkti">
-<img src="https://raw.githubusercontent.com/BesnikBegunca/punetoria/screenshots/4_shporta.png" width="200" alt="Shporta">
+<img src="../../raw/screenshots/1_kreu.png" width="200" alt="Kreu">
+<img src="../../raw/screenshots/2_veglat.png" width="200" alt="Veglat">
+<img src="../../raw/screenshots/3_produkti.png" width="200" alt="Produkti">
+<img src="../../raw/screenshots/4_shporta.png" width="200" alt="Shporta">
 </p>
 
 ## Si funksionon porosia
@@ -25,7 +25,7 @@ Veglat, çmimet dhe të dhënat teknike që janë tani në katalog janë shembuj
 
 ## TestFlight
 
-1. Në App Store Connect krijo aplikacionin me Bundle ID `com.besnikbegunca.punetoria`.
+1. Në App Store Connect krijo aplikacionin me Bundle ID `com.besnikbegunca.megatools`.
 2. Te Settings → Secrets and variables → Actions shto `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID` dhe `ASC_KEY_P8`.
 3. Actions → **iOS → TestFlight** → Run workflow.
 

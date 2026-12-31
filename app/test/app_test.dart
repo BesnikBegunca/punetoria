@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:punetoria/main.dart';
-import 'package:punetoria/store.dart';
+import 'package:megatools/main.dart';
+import 'package:megatools/store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -25,7 +25,7 @@ void main() {
         .readAsStringSync()
         .replaceFirst(RegExp('"phone": "[^"]*"'), '"phone": "$phone"');
     final s = Store(await SharedPreferences.getInstance(), Store.parseCatalog(text)!);
-    await t.pumpWidget(PunetoriaApp(s));
+    await t.pumpWidget(MegaToolsApp(s));
     await t.pumpAndSettle();
     return s;
   }

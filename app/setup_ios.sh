@@ -4,11 +4,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 echo "1/3 · Krijoj dosjen ios/ ..."
-flutter create --platforms=ios --org com.besnikbegunca --project-name punetoria .
+flutter create --platforms=ios --org com.besnikbegunca --project-name megatools .
 rm -f test/widget_test.dart
 
 echo "2/3 · Emri, orientimi, vetëm iPhone ..."
-# iPhone i shkurton emrat e gjatë nën ikonë, prandaj aty del vetëm "MegaTools".
 PLIST=ios/Runner/Info.plist
 PB=/usr/libexec/PlistBuddy
 $PB -c "Set :CFBundleDisplayName MegaTools" "$PLIST" 2>/dev/null || $PB -c "Add :CFBundleDisplayName string MegaTools" "$PLIST"

@@ -20,7 +20,7 @@ class HomeScreen extends StatelessWidget {
         spacing: 12,
         runSpacing: 4,
         children: [
-          Semantics(header: true, child: Text('MegaTools Kosova', style: titleStyle)),
+          Semantics(header: true, child: Text('MegaTools', style: titleStyle)),
           if (note.isNotEmpty) Text(note, style: type(13, color: muted)),
         ],
       ),
