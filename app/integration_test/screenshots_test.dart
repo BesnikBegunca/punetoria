@@ -27,12 +27,13 @@ void main() {
     }
 
     s.add('dana');
+    s.toggleFavorite('trapan');
     await shot('1_kreu');
     s.goTo(1);
     await shot('2_veglat');
     await t.tap(find.byKey(const Key('vegla-trapan')));
     await shot('3_produkti');
-    await t.tap(find.text('Shto në shportë'));
+    await t.tap(find.byKey(const Key('blej')));
     s.add('doreza', 2);
     await shot('4_shporta');
     await t.tap(find.text('Vazhdo te porosia'));

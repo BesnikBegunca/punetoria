@@ -1,6 +1,6 @@
 # MegaTools
 
-Aplikacion iOS (Flutter) për shitjen e veglave të punës. Veglat varen në një mur punëtorie: kur e prek njërën, ajo shkon në shportë dhe në mur i mbetet hija.
+Aplikacion iOS (Flutter) për shitjen e veglave të punës: kërkim, kategori, oferta, të preferuarat, shporta dhe porosia me WhatsApp ose SMS.
 
 <p>
 <img src="../../raw/screenshots/1_kreu.png" width="200" alt="Kreu">
@@ -19,6 +19,8 @@ Gjithçka është në [`app/assets/katalogu.json`](app/assets/katalogu.json). Nd
 
 - `shop.phone`: numri i dyqanit me prefiks, p.sh. `+383 44 123 456`. **Derisa është bosh, aplikacioni nuk pranon porosi.**
 - `shop.deliveryFee`: çmimi i dërgesës. `shop.pickupAddress`: adresa e dyqanit.
+- `oldPrice`: çmimi para zbritjes. Vegla del vetë te “Në ofertë” me përqindjen. `new: true` i vë shenjën “Risi”.
+- `banners`: banerët te Kreu. `category` është `id` e kategorisë që hapet, bosh hap të gjitha.
 - `image`: emri i një vizatimi në `app/assets/vegla/` ose adresa `https://` e një fotoje.
 
 Veglat, çmimet dhe të dhënat teknike që janë tani në katalog janë shembuj.

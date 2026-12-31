@@ -15,15 +15,14 @@ class CartScreen extends StatelessWidget {
     final fee = store.fee(pickup: false);
     final products = store.cartProducts;
     return Column(children: [
+      const PageTitle('Shporta'),
       Expanded(
         child: ListView(padding: const EdgeInsets.fromLTRB(16, 14, 16, 24), children: [
-          Semantics(header: true, child: Text('Shporta', style: titleStyle)),
-          const SizedBox(height: 16),
           if (products.isEmpty) ...[
-            Text('Shporta është bosh. Të gjitha veglat janë ende në mur.',
+            Text('Shporta është bosh. Shto veglat që të duhen dhe i gjen këtu.',
                 style: type(16, color: inkSoft, height: 1.5)),
             const SizedBox(height: 16),
-            BigButton('Shko te muri', color: blue, textColor: Colors.white, onPressed: () => store.goTo(0)),
+            BigButton('Shiko veglat', onPressed: () => store.openTools()),
           ],
           for (final p in products) _Line(store, p),
         ]),
@@ -51,8 +50,10 @@ class _Line extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        decoration: const BoxDecoration(border: Border(top: BorderSide(color: line))),
-        padding: const EdgeInsets.symmetric(vertical: 14),
+        margin: const EdgeInsets.only(bottom: 10),
+        decoration: BoxDecoration(
+            color: Colors.white, border: Border.all(color: line), borderRadius: BorderRadius.circular(14)),
+        padding: const EdgeInsets.all(12),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           ToolTile(p.image, box: 88, size: 68),
           const SizedBox(width: 14),

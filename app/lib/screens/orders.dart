@@ -21,7 +21,7 @@ class OrdersScreen extends StatelessWidget {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: Text('Jo, ruaji', style: type(15, w: 700, color: blue))),
+              child: Text('Jo, ruaji', style: type(15, w: 700, color: ink))),
           TextButton(
               onPressed: () => Navigator.pop(context, true),
               child: Text('Fshiji', style: type(15, w: 700, color: danger))),
@@ -32,25 +32,28 @@ class OrdersScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.fromLTRB(16, 14, 16, 24), children: [
-        Semantics(header: true, child: Text('Porositë', style: titleStyle)),
-        const SizedBox(height: 10),
-        Text(
-          store.orders.isEmpty
-              ? 'Ende nuk ke porosi. Kur të porositësh, këtu e gjen çfarë ke marrë.'
-              : 'Porosia vlen kur e dërgon mesazhin dhe dyqani ta konfirmon.',
-          style: type(16, color: inkSoft, height: 1.5),
-        ),
-        const SizedBox(height: 18),
-        for (final (i, o) in store.orders.indexed) _OrderCard(store, o, latest: i == 0),
-        if (store.orders.isNotEmpty)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton(
-              onPressed: () => _forget(context),
-              child: Text('Fshij të dhënat e mia nga telefoni', style: type(15, w: 600, color: danger)),
+  Widget build(BuildContext context) => Column(children: [
+        const PageTitle('Porositë'),
+        Expanded(
+          child: ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 24), children: [
+            Text(
+              store.orders.isEmpty
+                  ? 'Ende nuk ke porosi. Kur të porositësh, këtu e gjen çfarë ke marrë.'
+                  : 'Porosia vlen kur e dërgon mesazhin dhe dyqani ta konfirmon.',
+              style: type(16, color: inkSoft, height: 1.5),
             ),
-          ),
+            const SizedBox(height: 16),
+            for (final (i, o) in store.orders.indexed) _OrderCard(store, o, latest: i == 0),
+            if (store.orders.isNotEmpty)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: () => _forget(context),
+                  child: Text('Fshij të dhënat e mia nga telefoni', style: type(15, w: 600, color: danger)),
+                ),
+              ),
+          ]),
+        ),
       ]);
 }
 
@@ -61,35 +64,33 @@ class _OrderCard extends StatelessWidget {
   final bool latest;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 24),
+  Widget build(BuildContext context) => Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+            color: Colors.white, border: Border.all(color: line), borderRadius: BorderRadius.circular(14)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            Expanded(child: Text(o.dateText, style: type(18, w: 800))),
-            Text(euro(o.total), style: type(18, w: 800)),
+            Expanded(child: Text(o.dateText, style: type(17, w: 800))),
+            Text(euro(o.total), style: type(17, w: 800)),
           ]),
           const SizedBox(height: 10),
-          Pegboard(
-            padding: const EdgeInsets.fromLTRB(10, 16, 10, 16),
-            child: LayoutBuilder(
-              builder: (context, c) => Wrap(runSpacing: 14, children: [
-                for (final l in o.lines)
-                  SizedBox(
-                    width: c.maxWidth / 3 - .01,
-                    child: Semantics(
-                      label: '${l.name}, ${l.count} copë',
-                      excludeSemantics: true,
-                      child: HangingTool(l.image, '${l.count} copë', size: 80),
-                    ),
-                  ),
+          for (final l in o.lines)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(children: [
+                ToolTile(l.image, box: 52, size: 42, radius: 10),
+                const SizedBox(width: 12),
+                Expanded(child: Text(keepUnits(l.name), style: type(15, w: 500, height: 1.3))),
+                const SizedBox(width: 8),
+                Text('${l.count} copë', style: type(14, w: 700, color: muted)),
               ]),
             ),
-          ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 4),
           Text(o.pickup ? 'E merr vetë në dyqan' : 'Dërgesa: ${o.address}',
               style: type(15, color: muted, height: 1.4)),
           if (latest && store.catalog.shop.takesOrders) ...[
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             BigButton('Hape prapë mesazhin',
                 color: tile, onPressed: () => sendOrder(context, Channel.whatsapp, store.catalog.shop, o)),
           ],

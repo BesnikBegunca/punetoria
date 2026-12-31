@@ -26,13 +26,23 @@ class Product {
     required this.image,
     required this.description,
     required this.specs,
+    this.oldCents,
+    this.isNew = false,
   });
 
   final String id, category, name, image, description;
   final int cents;
   final List<(String, String)> specs;
 
+  /// Çmimi para zbritjes; null kur nuk ka zbritje.
+  final int? oldCents;
+  final bool isNew;
+
+  int? get discount => oldCents == null ? null : ((1 - cents / oldCents!) * 100).round();
+
   factory Product.fromJson(Map<String, dynamic> j) => Product(
+        oldCents: j['oldPrice'] is num && (j['oldPrice'] as num) > (j['price'] as num) ? _cents(j['oldPrice']) : null,
+        isNew: j['new'] == true,
         id: j['id'] as String,
         category: j['category'] as String,
         name: j['name'] as String,
@@ -44,6 +54,29 @@ class Product {
             ((s as Map)['name'] as String, s['value'] as String),
         ],
       );
+}
+
+class PromoBanner {
+  const PromoBanner(this.title, this.text, this.button, this.image, this.category);
+  final String title, text, button, image, category;
+
+  factory PromoBanner.fromJson(Map<String, dynamic> j) => PromoBanner(
+        j['title'] as String,
+        j['text'] as String? ?? '',
+        j['button'] as String? ?? 'Shiko',
+        j['image'] as String? ?? '',
+        j['category'] as String? ?? '',
+      );
+}
+
+enum SortBy {
+  shop('Sipas dyqanit'),
+  cheap('Më të lirat'),
+  expensive('Më të shtrenjtat'),
+  name('Sipas emrit');
+
+  const SortBy(this.label);
+  final String label;
 }
 
 class Shop {
@@ -66,16 +99,18 @@ class Shop {
 }
 
 class Catalog {
-  const Catalog({required this.shop, required this.categories, required this.products});
+  const Catalog({required this.shop, required this.categories, required this.products, this.banners = const []});
 
   final Shop shop;
   final List<Category> categories;
   final List<Product> products;
+  final List<PromoBanner> banners;
 
   factory Catalog.fromJson(Map<String, dynamic> j) {
     final c = Catalog(
       shop: Shop.fromJson(j['shop'] as Map<String, dynamic>),
       categories: [for (final x in j['categories'] as List) Category.fromJson(x as Map<String, dynamic>)],
+      banners: [for (final x in (j['banners'] as List? ?? const [])) PromoBanner.fromJson(x as Map<String, dynamic>)],
       products: [for (final x in j['products'] as List) Product.fromJson(x as Map<String, dynamic>)],
     );
     if (c.products.isEmpty) throw const FormatException('Katalogu është bosh');
@@ -89,10 +124,33 @@ class Catalog {
     return null;
   }
 
-  List<Product> search(String query, String? category) => [
+  List<Product> get onSale => [
         for (final p in products)
-          if ((category == null || p.category == category) && plain(p.name).contains(plain(query))) p,
+          if (p.oldCents != null) p,
       ];
+
+  List<Product> inCategory(String id) => [
+        for (final p in products)
+          if (p.category == id) p,
+      ];
+
+  List<Product> search(String query, String? category, [SortBy sort = SortBy.shop]) {
+    final hits = [
+      for (final p in products)
+        if ((category == null || p.category == category) && plain(p.name).contains(plain(query))) p,
+    ];
+    switch (sort) {
+      case SortBy.shop:
+        break;
+      case SortBy.cheap:
+        hits.sort((a, b) => a.cents.compareTo(b.cents));
+      case SortBy.expensive:
+        hits.sort((a, b) => b.cents.compareTo(a.cents));
+      case SortBy.name:
+        hits.sort((a, b) => plain(a.name).compareTo(plain(b.name)));
+    }
+    return hits;
+  }
 }
 
 class OrderLine {

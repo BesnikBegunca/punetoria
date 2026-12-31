@@ -43,15 +43,12 @@ class Shell extends StatelessWidget {
         child: ListenableBuilder(
           listenable: store,
           builder: (context, _) => Scaffold(
-            body: SafeArea(
-              bottom: false,
-              child: switch (store.tab) {
-                0 => HomeScreen(store),
-                1 => ToolsScreen(store),
-                2 => CartScreen(store),
-                _ => OrdersScreen(store),
-              },
-            ),
+            body: switch (store.tab) {
+              0 => HomeScreen(store),
+              1 => ToolsScreen(store),
+              2 => CartScreen(store),
+              _ => OrdersScreen(store),
+            },
             bottomNavigationBar: _Nav(store),
           ),
         ),
@@ -94,12 +91,17 @@ class _Nav extends StatelessWidget {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Badge(
               isLabelVisible: i == 2 && store.items > 0,
-              backgroundColor: yellow,
-              label: Text('${store.items}', style: type(12, w: 800)),
-              child: Icon(icon, color: on ? blue : muted),
+              backgroundColor: ink,
+              label: Text('${store.items}', style: type(12, w: 800, color: Colors.white)),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
+                decoration: BoxDecoration(
+                    color: on ? yellow : Colors.transparent, borderRadius: BorderRadius.circular(16)),
+                child: Icon(icon, color: on ? ink : muted),
+              ),
             ),
             const SizedBox(height: 3),
-            Text(name, style: type(12, w: on ? 800 : 500, color: on ? blue : muted)),
+            Text(name, style: type(12, w: on ? 800 : 500, color: on ? ink : muted)),
           ]),
         ),
       ),

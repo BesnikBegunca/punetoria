@@ -7,6 +7,29 @@
     "deliveryNote": "Dërgesa në gjithë Kosovën",
     "pickupAddress": ""
   },
+  "banners": [
+    {
+      "title": "Vegla për çdo punë",
+      "text": "Zgjidhi këtu, ne t’i sjellim te dera.",
+      "button": "Shiko veglat",
+      "image": "trapan",
+      "category": ""
+    },
+    {
+      "title": "Mbrohu në kantier",
+      "text": "Helmeta dhe doreza pune.",
+      "button": "Shiko mbrojtjen",
+      "image": "helmete",
+      "category": "mb"
+    },
+    {
+      "title": "Mate mirë, preje një herë",
+      "text": "Metra, nivelizues dhe kënddrejta.",
+      "button": "Shiko matjen",
+      "image": "meter",
+      "category": "mat"
+    }
+  ],
   "categories": [
     {
       "id": "el",

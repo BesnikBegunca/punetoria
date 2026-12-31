@@ -6,6 +6,9 @@ import '../store.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
+void openProduct(BuildContext context, Store store, Product p) =>
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ProductScreen(store, p)));
+
 class ProductScreen extends StatefulWidget {
   const ProductScreen(this.store, this.product, {super.key});
   final Store store;
@@ -22,74 +25,121 @@ class _ProductScreenState extends State<ProductScreen> {
     HapticFeedback.lightImpact();
     widget.store.add(widget.product.id, _n);
     widget.store.goTo(2);
-    Navigator.of(context).pop();
+    Navigator.of(context).popUntil((r) => r.isFirst);
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: widget.store, builder: (_, __) => _page());
+
+  Widget _page() {
     final p = widget.product;
+    final store = widget.store;
+    final shop = store.catalog.shop;
     final top = MediaQuery.paddingOf(context).top;
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
-      child: Scaffold(
-        body: Stack(children: [
-          ListView(padding: EdgeInsets.zero, children: [
-            Pegboard(
-              radius: 0,
-              gap: 26,
-              hole: 2.6,
-              child: Container(
-                height: 300 + top,
-                padding: EdgeInsets.only(top: top),
-                alignment: Alignment.center,
-                child: ToolImage(p.image, size: 232),
+    final similar = [
+      for (final x in store.catalog.inCategory(p.category))
+        if (x.id != p.id) x,
+    ];
+    return Scaffold(
+      body: Stack(children: [
+        ListView(padding: EdgeInsets.zero, children: [
+          Container(
+            height: 290 + top,
+            color: Colors.white,
+            padding: EdgeInsets.only(top: top),
+            alignment: Alignment.center,
+            child: ToolImage(p.image, size: 220),
+          ),
+          Container(
+            color: Colors.white,
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              if (p.isNew) const Padding(padding: EdgeInsets.only(bottom: 8), child: Tag('Risi', color: ink)),
+              Semantics(
+                header: true,
+                child: Text(keepUnits(p.name), style: type(23, w: 800, wide: 106, height: 1.15)),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 22, 16, 24),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Expanded(
-                    child: Semantics(
-                      header: true,
-                      child: Text(keepUnits(p.name), style: type(25, w: 800, wide: 110, height: 1.12)),
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  Text(euro(p.cents), style: type(25, w: 800, height: 1.12)),
-                ]),
-                const SizedBox(height: 14),
-                Text(p.description, style: type(16, color: inkSoft, height: 1.5)),
-                const SizedBox(height: 14),
-                for (final (name, value) in p.specs)
-                  Container(
-                    decoration: const BoxDecoration(border: Border(top: BorderSide(color: line))),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: Row(children: [
-                      Text(name, style: type(15, color: muted)),
-                      const SizedBox(width: 16),
-                      Expanded(child: Text(value, textAlign: TextAlign.right, style: type(15, w: 700))),
-                    ]),
-                  ),
+              const SizedBox(height: 10),
+              Row(children: [
+                Flexible(child: PriceText(p, size: 27)),
+                if (p.discount != null) ...[
+                  const SizedBox(width: 10),
+                  Tag('-${p.discount}%', color: sale),
+                ],
               ]),
-            ),
+            ]),
+          ),
+          const SizedBox(height: 10),
+          _Box(children: [
+            _info(Icons.local_shipping_outlined, shop.deliveryNote.isEmpty ? 'Dërgesa' : shop.deliveryNote,
+                shop.feeCents == 0 ? 'Falas' : euro(shop.feeCents)),
+            _info(Icons.payments_outlined, 'Pagesa', 'Para në dorë'),
           ]),
-          Positioned(left: 12, top: top + 8, child: const BackSquare()),
-        ]),
-        bottomNavigationBar: BottomPanel(safeBottom: true, children: [
-          Row(children: [
-            Container(
-              decoration: BoxDecoration(
-                border: Border.all(color: fieldLine, width: 1.5),
-                borderRadius: BorderRadius.circular(10),
+          const SizedBox(height: 10),
+          _Box(children: [
+            Text('Përshkrimi', style: type(17, w: 800)),
+            const SizedBox(height: 6),
+            Text(p.description, style: type(15.5, color: inkSoft, height: 1.5)),
+            const SizedBox(height: 12),
+            for (final (name, value) in p.specs)
+              Container(
+                decoration: const BoxDecoration(border: Border(top: BorderSide(color: line))),
+                padding: const EdgeInsets.symmetric(vertical: 11),
+                child: Row(children: [
+                  Text(name, style: type(15, color: muted)),
+                  const SizedBox(width: 16),
+                  Expanded(child: Text(value, textAlign: TextAlign.right, style: type(15, w: 700))),
+                ]),
               ),
-              child: CountStepper(name: p.name, value: _n, min: 1, onChanged: (v) => setState(() => _n = v)),
-            ),
-            const SizedBox(width: 10),
-            Expanded(child: BigButton('Shto në shportë', onPressed: _add)),
           ]),
+          if (similar.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 22, 16, 12),
+              child: Semantics(header: true, child: Text('Të ngjashme', style: type(19, w: 800, wide: 106))),
+            ),
+            ProductRow(store, similar),
+          ],
+          const SizedBox(height: 24),
         ]),
-      ),
+        Positioned(left: 12, top: top + 6, child: const BackSquare()),
+        Positioned(right: 12, top: top + 6, child: HeartButton(store, p)),
+      ]),
+      bottomNavigationBar: BottomPanel(safeBottom: true, children: [
+        Row(children: [
+          Container(
+            decoration: BoxDecoration(
+              border: Border.all(color: fieldLine, width: 1.5),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: CountStepper(name: p.name, value: _n, min: 1, onChanged: (v) => setState(() => _n = v)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(child: BigButton('Shto në shportë', key: const Key('blej'), onPressed: _add)),
+        ]),
+      ]),
     );
   }
+
+  Widget _info(IconData icon, String label, String value) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(children: [
+          Icon(icon, size: 22, color: ink),
+          const SizedBox(width: 12),
+          Expanded(child: Text(label, style: type(15))),
+          const SizedBox(width: 12),
+          Text(value, style: type(15, w: 700)),
+        ]),
+      );
+}
+
+class _Box extends StatelessWidget {
+  const _Box({required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        color: Colors.white,
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: children),
+      );
 }

@@ -25,10 +25,15 @@ class Store extends ChangeNotifier {
 
   final Map<String, int> _cart = {};
   final List<Order> orders = [];
+  final Set<String> _favorites = {};
 
   int tab = 0;
   String query = '';
   String? category;
+  SortBy sort = SortBy.shop;
+
+  /// Hap tastierën kur kërkimi preket te Kreu.
+  bool focusSearch = false;
 
   static Future<Store> open() async {
     final prefs = await SharedPreferences.getInstance();
@@ -77,6 +82,7 @@ class Store extends ChangeNotifier {
   }
 
   void _load() {
+    _favorites.addAll(_prefs.getStringList('favorites') ?? const []);
     try {
       final cart = jsonDecode(_prefs.getString('cart') ?? '{}') as Map<String, dynamic>;
       cart.forEach((id, n) {
@@ -118,7 +124,8 @@ class Store extends ChangeNotifier {
     notifyListeners();
   }
 
-  void openTools({String? category}) {
+  void openTools({String? category, bool search = false}) {
+    focusSearch = search;
     this.category = category;
     query = '';
     goTo(1);
@@ -126,6 +133,24 @@ class Store extends ChangeNotifier {
 
   void search(String text) {
     query = text;
+    notifyListeners();
+  }
+
+  void sortBy(SortBy s) {
+    sort = s;
+    notifyListeners();
+  }
+
+  // Të preferuarat
+  bool isFavorite(String id) => _favorites.contains(id);
+  List<Product> get favorites => [
+        for (final p in catalog.products)
+          if (isFavorite(p.id)) p,
+      ];
+
+  void toggleFavorite(String id) {
+    if (!_favorites.remove(id)) _favorites.add(id);
+    _prefs.setStringList('favorites', _favorites.toList());
     notifyListeners();
   }
 

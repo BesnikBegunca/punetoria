@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../widgets.dart';
-import 'product.dart';
 
 class ToolsScreen extends StatefulWidget {
   const ToolsScreen(this.store, {super.key});
@@ -17,6 +15,14 @@ class ToolsScreen extends StatefulWidget {
 
 class _ToolsScreenState extends State<ToolsScreen> {
   late final _search = TextEditingController(text: widget.store.query);
+  bool _focus = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _focus = widget.store.focusSearch;
+    widget.store.focusSearch = false;
+  }
 
   @override
   void dispose() {
@@ -27,59 +33,96 @@ class _ToolsScreenState extends State<ToolsScreen> {
   @override
   Widget build(BuildContext context) {
     final store = widget.store;
-    final hits = store.catalog.search(store.query, store.category);
-    return CustomScrollView(
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      slivers: [
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-          sliver: SliverList.list(children: [
-            Semantics(header: true, child: Text('Veglat', style: titleStyle)),
-            const SizedBox(height: 14),
-            TextField(
-              controller: _search,
-              onChanged: store.search,
-              textInputAction: TextInputAction.search,
-              autocorrect: false,
-              style: type(16),
-              decoration: const InputDecoration(hintText: 'Kërko, p.sh. trapan'),
-            ),
-          ]),
-        ),
-        SliverToBoxAdapter(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(children: [
-              _Chip('Të gjitha', store.category == null, () => store.pickCategory(null)),
-              for (final c in store.catalog.categories)
-                _Chip(c.name, store.category == c.id, () => store.pickCategory(c.id)),
-            ]),
+    final hits = store.catalog.search(store.query, store.category, store.sort);
+    return Column(children: [
+      YellowHeader(
+        child: TextField(
+          controller: _search,
+          autofocus: _focus,
+          onChanged: store.search,
+          textInputAction: TextInputAction.search,
+          autocorrect: false,
+          style: type(16),
+          decoration: InputDecoration(
+            hintText: 'Kërko, p.sh. trapan',
+            prefixIcon: const Icon(Icons.search, color: ink),
+            suffixIcon: store.query.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: 'Pastro kërkimin',
+                    icon: const Icon(Icons.close, color: ink),
+                    onPressed: () {
+                      _search.clear();
+                      store.search('');
+                    },
+                  ),
+            contentPadding: const EdgeInsets.symmetric(vertical: 12),
+            enabledBorder: _pill(Colors.white),
+            focusedBorder: _pill(ink),
           ),
         ),
-        if (hits.isEmpty)
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 32, 16, 16),
-            sliver: SliverToBoxAdapter(
-              child: Text('Nuk gjetëm vegël me këtë emër. Provo një fjalë tjetër ose zgjidh “Të gjitha”.',
-                  style: type(16, color: muted, height: 1.5)),
+      ),
+      Expanded(
+        child: CustomScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          slivers: [
+            SliverToBoxAdapter(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.fromLTRB(16, 12, 10, 0),
+                child: Row(children: [
+                  _Chip('Të gjitha', store.category == null, () => store.pickCategory(null)),
+                  for (final c in store.catalog.categories)
+                    _Chip(c.name, store.category == c.id, () => store.pickCategory(c.id)),
+                ]),
+              ),
             ),
-          ),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-          sliver: SliverGrid(
-            gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 240,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 18,
-              mainAxisExtent: 146 + MediaQuery.textScalerOf(context).scale(42) + 48,
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 8, 4),
+                child: Row(children: [
+                  Expanded(
+                    child: Text(hits.length == 1 ? '1 vegël' : '${hits.length} vegla',
+                        style: type(14, w: 600, color: muted)),
+                  ),
+                  PopupMenuButton<SortBy>(
+                    tooltip: 'Rendit veglat',
+                    initialValue: store.sort,
+                    onSelected: store.sortBy,
+                    color: Colors.white,
+                    itemBuilder: (_) => [
+                      for (final s in SortBy.values)
+                        PopupMenuItem(value: s, child: Text(s.label, style: type(15, w: s == store.sort ? 800 : 500))),
+                    ],
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        const Icon(Icons.swap_vert, size: 20, color: ink),
+                        const SizedBox(width: 4),
+                        Text(store.sort.label, style: type(14, w: 700)),
+                      ]),
+                    ),
+                  ),
+                ]),
+              ),
             ),
-            delegate: SliverChildListDelegate([for (final p in hits) _Card(store, p)]),
-          ),
+            if (hits.isEmpty)
+              SliverPadding(
+                padding: const EdgeInsets.all(16),
+                sliver: SliverToBoxAdapter(
+                  child: Text('Nuk gjetëm vegël me këtë emër. Provo një fjalë tjetër ose zgjidh “Të gjitha”.',
+                      style: type(16, color: inkSoft, height: 1.5)),
+                ),
+              ),
+            ProductGrid(store, hits),
+          ],
         ),
-      ],
-    );
+      ),
+    ]);
   }
+
+  static OutlineInputBorder _pill(Color c) =>
+      OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide(color: c, width: 2));
 }
 
 class _Chip extends StatelessWidget {
@@ -95,62 +138,17 @@ class _Chip extends StatelessWidget {
           selected: on,
           button: true,
           child: Material(
-            color: on ? ink : tile,
-            borderRadius: BorderRadius.circular(10),
+            color: on ? ink : Colors.white,
+            shape: StadiumBorder(side: BorderSide(color: on ? ink : line)),
             child: InkWell(
-              borderRadius: BorderRadius.circular(10),
+              customBorder: const StadiumBorder(),
               onTap: onTap,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-                child: Text(label, style: type(15, w: 600, color: on ? Colors.white : ink)),
+                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                child: Text(label, style: type(14, w: 600, color: on ? Colors.white : ink)),
               ),
             ),
           ),
         ),
       );
-}
-
-class _Card extends StatelessWidget {
-  const _Card(this.store, this.p);
-  final Store store;
-  final Product p;
-
-  @override
-  Widget build(BuildContext context) {
-    final n = store.count(p.id);
-    return GestureDetector(
-      key: Key('vegla-${p.id}'),
-      behavior: HitTestBehavior.opaque,
-      onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ProductScreen(store, p))),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Container(
-          height: 138,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(color: blue, borderRadius: BorderRadius.circular(12)),
-          child: ToolImage(p.image, size: 104),
-        ),
-        const SizedBox(height: 8),
-        Expanded(
-          child: Text(p.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: type(15, w: 600, height: 1.33)),
-        ),
-        Row(children: [
-          Expanded(child: Text(euro(p.cents), style: type(18, w: 800))),
-          IconButton(
-            tooltip: 'Shto në shportë: ${p.name}',
-            onPressed: () {
-              HapticFeedback.lightImpact();
-              store.add(p.id);
-            },
-            style: IconButton.styleFrom(
-              backgroundColor: yellow,
-              foregroundColor: ink,
-              fixedSize: const Size(44, 44),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-            ),
-            icon: n == 0 ? const Icon(Icons.add) : Text('$n', style: type(16, w: 800)),
-          ),
-        ]),
-      ]),
-    );
-  }
 }

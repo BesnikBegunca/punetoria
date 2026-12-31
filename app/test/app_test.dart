@@ -33,17 +33,17 @@ void main() {
   for (final scale in [1.0, 1.3]) {
     testWidgets('nga muri te porosia, shkronjat x$scale', (t) async {
       final s = await start(t, phone: '+383 44 000 000', scale: scale);
-      await t.tap(find.byKey(const Key('muri-cekic')));
+      await t.tap(find.byKey(const Key('tab1')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('shto-cekic')));
       await t.pumpAndSettle();
       expect(s.count('cekic'), 1);
 
-      await t.tap(find.byKey(const Key('tab1')));
-      await t.pumpAndSettle();
       await t.enterText(find.byType(TextField), 'trapan');
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('vegla-trapan')));
       await t.pumpAndSettle();
-      await t.tap(find.text('Shto në shportë'));
+      await t.tap(find.byKey(const Key('blej')));
       await t.pumpAndSettle();
       expect(s.tab, 2);
       expect(s.items, 2);
@@ -56,6 +56,27 @@ void main() {
       expect(s.orders, isEmpty);
     });
   }
+
+  testWidgets('kreu: banerët, kategoritë dhe kërkimi', (t) async {
+    final s = await start(t, scale: 1.3);
+    expect(find.text('Vegla për çdo punë'), findsOneWidget);
+    await t.tap(find.text('Kërko në të gjitha veglat'));
+    await t.pumpAndSettle();
+    expect(s.tab, 1);
+    expect(t.testTextInput.isVisible, isTrue);
+  });
+
+  testWidgets('të preferuarat', (t) async {
+    final s = await start(t);
+    s.toggleFavorite('dana');
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Të preferuarat'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('vegla-dana')), findsOneWidget);
+    await t.tap(find.byTooltip('Hiq nga të preferuarat: Dana universale 180 mm'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Ende nuk ke ruajtur'), findsOneWidget);
+  });
 
   testWidgets('pa numër dyqani nuk pranohen porosi', (t) async {
     final s = await start(t);

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
-const blue = Color(0xFF2145C4);
-const blueDark = Color(0xFF16318F);
-const yellow = Color(0xFFFFB81C);
-const ink = Color(0xFF141B2D);
-const inkSoft = Color(0xFF353F54);
-const muted = Color(0xFF4A5468);
-const ground = Color(0xFFF3F5FA);
-const tile = Color(0xFFDFE6F6);
-const line = Color(0xFFCDD5E4);
-const fieldLine = Color(0xFFC5CDDD);
+/// Ngjyrat e logos: e verdhë, e zezë dhe e bardhë.
+const yellow = Color(0xFFFFC61C);
+const ink = Color(0xFF121214);
+const inkSoft = Color(0xFF3C3C42);
+const muted = Color(0xFF5F5F67);
+const ground = Color(0xFFF5F5F3);
+const tile = Color(0xFFEDEDEA);
+const line = Color(0xFFE2E2DE);
+const fieldLine = Color(0xFFC9C9C4);
+const sale = Color(0xFFC62828);
 const danger = Color(0xFFB3261E);
 
 /// Archivo është font variabël: pesha dhe gjerësia caktohen këtu.
@@ -27,15 +27,15 @@ ThemeData buildTheme() => ThemeData(
       useMaterial3: true,
       fontFamily: 'Archivo',
       scaffoldBackgroundColor: ground,
-      colorScheme: ColorScheme.fromSeed(seedColor: blue, primary: blue, surface: ground, error: danger),
+      colorScheme: ColorScheme.fromSeed(seedColor: yellow, primary: ink, surface: ground, error: danger),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.white,
-        hintStyle: type(16, color: const Color(0xFF5B6579)),
+        hintStyle: type(16, color: const Color(0xFF5F5F67)),
         errorStyle: type(13, w: 600, color: danger),
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         enabledBorder: _border(fieldLine, 1.5),
-        focusedBorder: _border(blue, 2),
+        focusedBorder: _border(ink, 2),
         errorBorder: _border(danger, 1.5),
         focusedErrorBorder: _border(danger, 2),
       ),

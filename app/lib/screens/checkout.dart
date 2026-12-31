@@ -189,7 +189,7 @@ class _Option extends StatelessWidget {
           color: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
-            side: BorderSide(color: on ? blue : line, width: 2),
+            side: BorderSide(color: on ? ink : line, width: 2),
           ),
           child: InkWell(
             borderRadius: BorderRadius.circular(10),
@@ -202,7 +202,7 @@ class _Option extends StatelessWidget {
                   height: 20,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(color: on ? blue : const Color(0xFF6B7690), width: on ? 6 : 2),
+                    border: Border.all(color: on ? ink : const Color(0xFF6E6E76), width: on ? 6 : 2),
                   ),
                 ),
                 const SizedBox(width: 12),

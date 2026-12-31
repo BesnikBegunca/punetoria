@@ -49,6 +49,15 @@ void main() {
     expect(keepUnits('Sharrë rrethore 190 mm'), 'Sharrë rrethore 190\u00A0mm');
   });
 
+  test('zbritja dhe renditja', () {
+    Product p(Object? old) => Product.fromJson({'id': 'a', 'category': 'el', 'name': 'A', 'price': 80, 'oldPrice': old});
+    expect(p(100).discount, 20);
+    expect(p(80).discount, isNull);
+    expect(p(null).discount, isNull);
+    final cents = [for (final x in Store.parseCatalog(text)!.search('', null, SortBy.cheap)) x.cents];
+    expect(cents, [...cents]..sort());
+  });
+
   test('kërkimi pa ë dhe ç', () {
     final c = Store.parseCatalog(text)!;
     expect(c.search('CEKIC', null).single.id, 'cekic');
