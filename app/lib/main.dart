@@ -24,7 +24,7 @@ class PunetoriaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Punëtoria',
+        title: 'MegaTools Kosova',
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
         // Shkronjat e mëdha të iPhone-it respektohen, deri aty ku ekranet nuk prishen.

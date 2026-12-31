@@ -8,9 +8,10 @@ flutter create --platforms=ios --org com.besnikbegunca --project-name punetoria 
 rm -f test/widget_test.dart
 
 echo "2/3 · Emri, orientimi, vetëm iPhone ..."
+# iPhone i shkurton emrat e gjatë nën ikonë, prandaj aty del vetëm "MegaTools".
 PLIST=ios/Runner/Info.plist
 PB=/usr/libexec/PlistBuddy
-$PB -c "Set :CFBundleDisplayName Punëtoria" "$PLIST" 2>/dev/null || $PB -c "Add :CFBundleDisplayName string Punëtoria" "$PLIST"
+$PB -c "Set :CFBundleDisplayName MegaTools" "$PLIST" 2>/dev/null || $PB -c "Add :CFBundleDisplayName string MegaTools" "$PLIST"
 $PB -c "Set :CFBundleDevelopmentRegion sq" "$PLIST"
 $PB -c "Delete :ITSAppUsesNonExemptEncryption" "$PLIST" 2>/dev/null || true
 $PB -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST"

@@ -1,4 +1,4 @@
-# Punëtoria
+# MegaTools Kosova
 
 Aplikacion iOS (Flutter) për shitjen e veglave të punës. Veglat varen në një mur punëtorie: kur e prek njërën, ajo shkon në shportë dhe në mur i mbetet hija.
 

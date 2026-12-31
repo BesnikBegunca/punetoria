@@ -129,7 +129,7 @@ class Order {
 
   /// Mesazhi që i shkon dyqanit.
   String get message => [
-        'Porosi nga Punëtoria',
+        'Porosi nga MegaTools Kosova',
         '',
         for (final l in lines) '${l.count} x ${l.name}: ${euro(l.cents * l.count)}',
         if (feeCents > 0) 'Dërgesa: ${euro(feeCents)}',

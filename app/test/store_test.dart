@@ -74,6 +74,7 @@ void main() {
     s.add('dana');
     const shop = Shop(phone: '+383 44 000 000', feeCents: 200, deliveryNote: '', pickupAddress: '');
     final o = s.draft(name: 'Arta Test', phone: '044000000', address: 'Ferizaj', pickup: true);
+    expect(o.message, startsWith('Porosi nga MegaTools Kosova'));
     expect(o.message, contains('E marr vetë në dyqan'));
     expect(o.message, isNot(contains('Dërgesa')));
     final wa = orderUri(Channel.whatsapp, shop, o);
