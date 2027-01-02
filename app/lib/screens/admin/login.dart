@@ -41,7 +41,7 @@ class _AdminLoginState extends State<AdminLogin> {
   @override
   Widget build(BuildContext context) => AdminPage(
         title: 'Hyrja e dyqanit',
-        bottom: SaveButton('Hyr', _enter),
+        bottom: SaveButton('Hyr', _enter, busy: 'Po hyn…'),
         children: [
           Text('Kjo pjesë është vetëm për pronarin e dyqanit. Këtu shtohen produktet, fotot dhe çmimet.',
               style: type(16, color: inkSoft, height: 1.5)),

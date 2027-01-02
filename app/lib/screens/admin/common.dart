@@ -242,9 +242,11 @@ const savedText = 'U ruajt. Blerësit e shohin brenda pak minutash.';
 
 /// Butoni që ruan: tregon punën dhe gabimin, dhe nuk lejon dy prekje.
 class SaveButton extends StatefulWidget {
-  const SaveButton(this.label, this.action, {super.key, this.color = yellow, this.textColor = ink});
+  const SaveButton(this.label, this.action,
+      {super.key, this.color = yellow, this.textColor = ink, this.busy = 'Po ruhet…'});
   final String label;
   final Future<void> Function() action;
+  final String busy;
   final Color color, textColor;
 
   @override
@@ -268,6 +270,6 @@ class _SaveButtonState extends State<SaveButton> {
   }
 
   @override
-  Widget build(BuildContext context) => BigButton(_busy ? 'Po ruhet…' : widget.label,
+  Widget build(BuildContext context) => BigButton(_busy ? widget.busy : widget.label,
       color: widget.color, textColor: widget.textColor, onPressed: _busy ? null : _run);
 }
