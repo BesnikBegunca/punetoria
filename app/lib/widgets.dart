@@ -9,20 +9,29 @@ import 'theme.dart';
 
 /// Vizatimi i veglës, ose foto kur katalogu ka një adresë https.
 class ToolImage extends StatelessWidget {
-  const ToolImage(this.image, {super.key, required this.size});
+  const ToolImage(this.image, {super.key, required this.size, this.width});
   final String image;
   final double size;
+
+  /// Fotot mund të jenë më të gjera se vizatimet.
+  final double? width;
 
   @override
   Widget build(BuildContext context) {
     final fallback = SizedBox.square(dimension: size, child: Icon(Icons.handyman, size: size * .5, color: fieldLine));
     if (image.startsWith('https://')) {
-      return Image.network(image,
-          width: size,
+      Widget photo(String url, Widget Function() failed) => Image.network(url,
+          width: width ?? size,
           height: size,
           fit: BoxFit.contain,
+          cacheHeight: (size * MediaQuery.devicePixelRatioOf(context)).round(),
           excludeFromSemantics: true,
-          errorBuilder: (_, __, ___) => fallback);
+          errorBuilder: (_, __, ___) => failed());
+      // Repoja mund të riemërtohet; fotot gjenden nën njërin nga dy emrat.
+      final other = image.contains('/punetoria/')
+          ? image.replaceFirst('/punetoria/', '/megatools/')
+          : image.replaceFirst('/megatools/', '/punetoria/');
+      return photo(image, () => other == image ? fallback : photo(other, () => fallback));
     }
     if (image.isEmpty) return fallback;
     return SvgPicture.asset('assets/vegla/$image.svg',
@@ -149,7 +158,7 @@ class ProductCard extends StatelessWidget {
           SizedBox(
             height: 132,
             child: Stack(children: [
-              Center(child: ToolImage(p.image, size: 104)),
+              Center(child: p.hasPhoto ? ToolImage(p.image, size: 128, width: 220) : ToolImage(p.image, size: 104)),
               Positioned(top: 0, right: 0, child: HeartButton(store, p)),
               Positioned(
                 top: 10,
@@ -328,7 +337,8 @@ class BackSquare extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IconButton(
         tooltip: 'Kthehu',
-        onPressed: () => Navigator.of(context).pop(),
+        // maybePop: te produkti pyetet para se të humbin ndryshimet.
+        onPressed: () => Navigator.of(context).maybePop(),
         icon: const Icon(Icons.arrow_back_ios_new, size: 20, color: ink),
         style: IconButton.styleFrom(
           backgroundColor: Colors.white,

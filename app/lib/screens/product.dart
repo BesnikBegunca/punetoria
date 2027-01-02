@@ -48,7 +48,7 @@ class _ProductScreenState extends State<ProductScreen> {
             color: Colors.white,
             padding: EdgeInsets.only(top: top),
             alignment: Alignment.center,
-            child: ToolImage(p.image, size: 220),
+            child: p.hasPhoto ? _Gallery(p.photos) : ToolImage(p.image, size: 220),
           ),
           Container(
             color: Colors.white,
@@ -130,6 +130,31 @@ class _ProductScreenState extends State<ProductScreen> {
           Text(value, style: type(15, w: 700)),
         ]),
       );
+}
+
+class _Gallery extends StatefulWidget {
+  const _Gallery(this.photos);
+  final List<String> photos;
+
+  @override
+  State<_Gallery> createState() => _GalleryState();
+}
+
+class _GalleryState extends State<_Gallery> {
+  int _page = 0;
+
+  @override
+  Widget build(BuildContext context) => Stack(children: [
+        PageView(
+          onPageChanged: (i) => setState(() => _page = i),
+          children: [
+            for (final url in widget.photos)
+              Center(child: ToolImage(url, size: 276, width: MediaQuery.sizeOf(context).width)),
+          ],
+        ),
+        if (widget.photos.length > 1)
+          Positioned(right: 16, bottom: 10, child: Tag('${_page + 1} / ${widget.photos.length}', color: ink)),
+      ]);
 }
 
 class _Box extends StatelessWidget {

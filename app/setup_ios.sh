@@ -14,6 +14,10 @@ $PB -c "Set :CFBundleDisplayName MegaTools" "$PLIST" 2>/dev/null || $PB -c "Add 
 $PB -c "Set :CFBundleDevelopmentRegion sq" "$PLIST"
 $PB -c "Delete :ITSAppUsesNonExemptEncryption" "$PLIST" 2>/dev/null || true
 $PB -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST"
+$PB -c "Delete :NSCameraUsageDescription" "$PLIST" 2>/dev/null || true
+$PB -c "Add :NSCameraUsageDescription string Dyqani fotografon produktet që i shton në shitje." "$PLIST"
+$PB -c "Delete :NSPhotoLibraryUsageDescription" "$PLIST" 2>/dev/null || true
+$PB -c "Add :NSPhotoLibraryUsageDescription string Dyqani zgjedh fotot e produkteve që i shton në shitje." "$PLIST"
 $PB -c "Delete :UISupportedInterfaceOrientations" "$PLIST" 2>/dev/null || true
 $PB -c "Add :UISupportedInterfaceOrientations array" "$PLIST"
 $PB -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" "$PLIST"

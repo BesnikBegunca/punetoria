@@ -5,6 +5,7 @@ import '../send.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'admin/login.dart';
 
 class OrdersScreen extends StatelessWidget {
   const OrdersScreen(this.store, {super.key});
@@ -52,6 +53,16 @@ class OrdersScreen extends StatelessWidget {
                   child: Text('Fshij të dhënat e mia nga telefoni', style: type(15, w: 600, color: danger)),
                 ),
               ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const Key('hyrja-admin'),
+                onPressed: () => openAdmin(context, store),
+                icon: const Icon(Icons.storefront_outlined, size: 20, color: ink),
+                label: Text('Hyrja e dyqanit', style: type(15, w: 600)),
+              ),
+            ),
           ]),
         ),
       ]);

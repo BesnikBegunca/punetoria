@@ -13,17 +13,18 @@ Aplikacion iOS (Flutter) për shitjen e veglave të punës: kërkim, kategori, o
 
 Aplikacioni nuk ka server. Blerësi e mbush shportën, shkruan adresën dhe porosia hapet e gatshme në WhatsApp ose SMS drejt numrit të dyqanit. Emri, telefoni dhe adresa ruhen vetëm në telefonin e blerësit.
 
-## Ndrysho veglat, çmimet dhe numrin
+## Paneli i adminit
 
-Gjithçka është në [`app/assets/katalogu.json`](app/assets/katalogu.json). Ndryshoje në GitHub dhe telefonat e marrin kur hapet aplikacioni, pa version të ri.
+Në aplikacion: **Porositë → Hyrja e dyqanit**. Hyn me një çelës të GitHub-it (fine-grained token) që ka vetëm `Contents: Read and write` për këtë repo. Çelësi ruhet në Keychain të telefonit; asnjë çelës nuk është në kod.
 
-- `shop.phone`: numri i dyqanit me prefiks, p.sh. `+383 44 123 456`. **Derisa është bosh, aplikacioni nuk pranon porosi.**
-- `shop.deliveryFee`: çmimi i dërgesës. `shop.pickupAddress`: adresa e dyqanit.
-- `oldPrice`: çmimi para zbritjes. Vegla del vetë te “Në ofertë” me përqindjen. `new: true` i vë shenjën “Risi”.
-- `banners`: banerët te Kreu. `category` është `id` e kategorisë që hapet, bosh hap të gjitha.
-- `image`: emri i një vizatimi në `app/assets/vegla/` ose adresa `https://` e një fotoje.
+Nga paneli shtohen dhe ndryshohen produktet, fotot, çmimet, zbritjet, banerët, kategoritë, numri dhe dërgesa. Çdo ruajtje është një commit:
 
-Veglat, çmimet dhe të dhënat teknike që janë tani në katalog janë shembuj.
+- të dhënat te [`app/assets/katalogu.json`](app/assets/katalogu.json)
+- fotot te `fotot/` (zvogëlohen dhe u hiqen vendndodhja e të dhënat e telefonit)
+
+Blerësit i marrin ndryshimet kur e hapin aplikacionin, pa version të ri. Katalogu mund të ndryshohet edhe me dorë: `price` është çmimi që paguhet, `oldPrice` ai para zbritjes, `new` shenja "Risi", `hidden` e fsheh produktin.
+
+Derisa `shop.phone` është bosh, aplikacioni nuk pranon porosi. Veglat dhe çmimet që erdhën me projektin janë shembuj.
 
 ## TestFlight
 

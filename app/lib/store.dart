@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'admin.dart';
 import 'models.dart';
 
 /// Ndryshimet në këtë skedar të repos (çmime, vegla, numri i dyqanit) dalin në
@@ -22,6 +23,7 @@ class Store extends ChangeNotifier {
 
   final SharedPreferences _prefs;
   Catalog catalog;
+  late final Admin admin = Admin(this);
 
   final Map<String, int> _cart = {};
   final List<Order> orders = [];
@@ -54,16 +56,29 @@ class Store extends ChangeNotifier {
   }
 
   Future<void> refreshCatalog() async {
+    // Admini lexon drejt nga GitHub; adresa publike vonohet disa minuta.
+    if (admin.signedIn) {
+      try {
+        return await admin.load();
+      } catch (e) {
+        debugPrint('Admini nuk u rifreskua: $e');
+      }
+    }
     for (final url in catalogUrls) {
       final text = await _download(url);
-      final fresh = text == null ? null : parseCatalog(text);
-      if (fresh == null) continue;
-      catalog = fresh;
-      _cart.removeWhere((id, _) => fresh.byId(id) == null);
-      await _prefs.setString('catalog', text!);
-      notifyListeners();
-      return;
+      if (text != null && await adoptCatalog(text)) return;
     }
+  }
+
+  Future<bool> adoptCatalog(String text) async {
+    final fresh = parseCatalog(text);
+    if (fresh == null) return false;
+    catalog = fresh;
+    _cart.removeWhere((id, _) => fresh.byId(id) == null);
+    if (category != null && !fresh.categories.any((c) => c.id == category)) category = null;
+    await _prefs.setString('catalog', text);
+    notifyListeners();
+    return true;
   }
 
   static Future<String?> _download(String url) async {

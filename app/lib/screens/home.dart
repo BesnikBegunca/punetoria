@@ -5,6 +5,7 @@ import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'admin/login.dart';
 import 'favorites.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -56,9 +57,19 @@ class _Header extends StatelessWidget {
                 header: true,
                 label: 'MegaTools',
                 excludeSemantics: true,
-                child: Text('MEGATOOLS', style: type(21, w: 800, wide: 112, height: 1.1)),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text('MEGATOOLS', style: type(21, w: 800, wide: 112, height: 1.1)),
+                ),
               ),
             ),
+            if (store.admin.signedIn)
+              IconButton(
+                tooltip: 'Paneli i dyqanit',
+                onPressed: () => openAdmin(context, store),
+                icon: const Icon(Icons.storefront_outlined, color: ink, size: 26),
+              ),
             IconButton(
               tooltip: 'Të preferuarat',
               onPressed: () => Navigator.of(context)

@@ -4,7 +4,8 @@ name: Kontrolli
 on:
   push:
     branches: [main]
-    paths: ['app/**', '.github/workflows/kontrolli.yml']
+    # Ndryshimet nga paneli i adminit (katalogu) nuk e nisin ndërtimin.
+    paths: ['app/**', '!app/assets/katalogu.json', '.github/workflows/kontrolli.yml']
   workflow_dispatch:
 
 concurrency:

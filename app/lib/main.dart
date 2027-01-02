@@ -15,7 +15,10 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   final store = await Store.open();
   runApp(MegaToolsApp(store));
+  await store.admin.restore();
   unawaited(store.refreshCatalog());
+  // Kur aplikacioni hapet prapë, merren çmimet e fundit.
+  AppLifecycleListener(onResume: store.refreshCatalog);
 }
 
 class MegaToolsApp extends StatelessWidget {

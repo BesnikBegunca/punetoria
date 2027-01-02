@@ -28,6 +28,8 @@ class Product {
     required this.specs,
     this.oldCents,
     this.isNew = false,
+    this.photos = const [],
+    this.hidden = false,
   });
 
   final String id, category, name, image, description;
@@ -38,11 +40,22 @@ class Product {
   final int? oldCents;
   final bool isNew;
 
+  /// Të gjitha fotot; e para është edhe `image`.
+  final List<String> photos;
+
+  /// I fshehur nga blerësit, i dukshëm te admini.
+  final bool hidden;
+
+  int get regularCents => oldCents ?? cents;
+  bool get hasPhoto => image.startsWith('https://');
+
   int? get discount => oldCents == null ? null : ((1 - cents / oldCents!) * 100).round();
 
   factory Product.fromJson(Map<String, dynamic> j) => Product(
         oldCents: j['oldPrice'] is num && (j['oldPrice'] as num) > (j['price'] as num) ? _cents(j['oldPrice']) : null,
         isNew: j['new'] == true,
+        hidden: j['hidden'] == true,
+        photos: [for (final x in (j['images'] as List? ?? [j['image'] ?? ''])) x as String],
         id: j['id'] as String,
         category: j['category'] as String,
         name: j['name'] as String,
@@ -111,7 +124,7 @@ class Catalog {
       shop: Shop.fromJson(j['shop'] as Map<String, dynamic>),
       categories: [for (final x in j['categories'] as List) Category.fromJson(x as Map<String, dynamic>)],
       banners: [for (final x in (j['banners'] as List? ?? const [])) PromoBanner.fromJson(x as Map<String, dynamic>)],
-      products: [for (final x in j['products'] as List) Product.fromJson(x as Map<String, dynamic>)],
+      products: [for (final x in j['products'] as List) Product.fromJson(x as Map<String, dynamic>)]..removeWhere((p) => p.hidden),
     );
     if (c.products.isEmpty) throw const FormatException('Katalogu është bosh');
     return c;
